@@ -1,0 +1,43 @@
+# weight-lab
+
+**What can you do with the numbers inside a language model, without a data center?** Tools, small theorems and honest exams about storing, merging, shrinking and repairing model weights. Everything here ran on one laptop, but nothing depends on it.
+
+## Projects
+
+| | in one breath | state |
+|---|---|---|
+| [**fair-merge**](https://github.com/edgaruribe369/fair-merge) | **Merge a LoRA into a 16-bit model without losing the training.** An ordinary merge rounds gentle training away. Turning the change up with one factor per input column, just before rounding, brings all of it across with little noise. | tool, proof, exam with 18 models running |
+| [**rounded-away**](https://github.com/edgaruribe369/rounded-away) | **Compute a lost fine-tune back** from the badly merged file and the public original alone. With a law that says beforehand how much can come back. | tool, draft of the paper, exam almost done |
+| **birthday-test** | **Which precision was this model file really made from?** Rounding leaves marks in the numbers, and they often survive later changes. | being prepared |
+| **starting-drill** | **Why 4-bit language models stumble over the very first word**, and a cheap training drill that repairs it. | being prepared |
+
+## Drafts of smaller papers
+
+Every draft says what failed, and so does this list.
+
+| draft | what we found | what went wrong or is missing |
+|---|---|---|
+| [Close Calls](papers/close-calls.pdf) | Why do mixture-of-experts models overreact to tiny rounding errors? Because the router's picks flip at close calls. We prove that such flips add damage that grows in a straight line instead of a square, and predict how many passages they touch without a fitted number. | Two of three added models missed a part of our mark, so we don't call it general. |
+| [Three Clocks, No True Time](papers/three-clocks.pdf) | How damaged is a shrunken model if the original doesn't fit into your computer? Three shrunken files can judge each other, like three clocks without a reference. | In the blind test on a 114 GB model it missed its mark (7 of 10 within 15%, 8 needed). The simplest rival won: take an 8-bit file as if it were the original (2.0% average miss). |
+| [One Test, Every Setting?](papers/forecast.pdf) | One test at 4 bits forecasts how many answers stay word for word identical at 5, 6 and 8 bits, with a formula that ecologists have used since 1981. | Tested on one chat model only, and too hopeful at 8 bits. |
+| [The Recipe Inside the Cake](papers/unbake.pdf) | Some models are only published in 4 bits. Can their exact weights be read back from somebody's merged 16-bit fine-tune? In our third exam 12 of 14 files opened, 10 of them without a single wrong weight. | The first two exams failed their main marks. Fine-tunes without a low rank stay closed. |
+| [Where the Next Bit Should Go](papers/next-bit.pdf) | A file has a fixed size. Which weights deserve the next bit? On one mixture-of-experts model, two known ideas together cut the damage inside the experts by 36% at equal size. | Our main mark failed (32% of the changed tokens avoided, 40% needed), and it's one model. |
+| [The Price of Sharing Weights](papers/sharing.pdf) | What does it cost when several models share one weight matrix and keep only small private parts? Bounds that need nothing but eigenvalues, and a theorem that says when the simplest one is exact. | Small tests. In a large mixture-of-experts model no experts were alike enough to share. |
+| [The Secret Pocket](papers/pocket.pdf) | A weight halfway between two grid points can be rounded either way for free. That's room for data in a 4-bit file, without a single extra byte. We used it to let a model carry its own repair kit. | Almost all of the gain sits on the first word, where a simpler cure is known. |
+
+## How we work
+
+1. Search for earlier work first, and name it.
+2. Write down what counts as a success **before** the test runs. Misses stay in.
+3. Compare with the strongest simple rival, not with the weakest one.
+4. Keep "known before" and "possibly new" apart. "We found nobody who did this" isn't "nobody did this". If you know an earlier source, please open an issue.
+
+## Who made this
+
+Edgar Uribe, independent researcher. **Nothing here has been peer reviewed yet.** Corrections are welcome, and they'll be credited.
+
+## License
+
+Programs: [Apache License 2.0](LICENSE). Texts, figures, papers and result files: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+In short: use it, change it and build on it, also commercially. Just keep the name and a link to this page.
