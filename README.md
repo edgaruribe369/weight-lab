@@ -4,6 +4,8 @@
 
 **Nicer to read as a website: [edgaruribe369.github.io/weight-lab](https://edgaruribe369.github.io/weight-lab/)**
 
+**Try it in your browser: [Will your training survive the merge?](https://edgaruribe369.github.io/weight-lab/check/)** Type in a LoRA from Hugging Face and see how much of it an ordinary 16-bit merge would round away.
+
 ## Projects
 
 | | in one breath | state |
