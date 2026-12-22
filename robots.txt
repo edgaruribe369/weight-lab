@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://edgaruribe369.github.io/weight-lab/sitemap.xml

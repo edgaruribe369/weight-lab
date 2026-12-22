@@ -2,6 +2,8 @@
 
 **What can you do with the numbers inside a language model, without a data center?** Tools, small theorems and honest exams about storing, merging, shrinking and repairing model weights. Everything here ran on one laptop, but nothing depends on it.
 
+**Nicer to read as a website: [edgaruribe369.github.io/weight-lab](https://edgaruribe369.github.io/weight-lab/)**
+
 ## Projects
 
 | | in one breath | state |
