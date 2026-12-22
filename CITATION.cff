@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this, please cite it as below."
 type: software
 title: "weight-lab: tools and theorems for the weights of language models"
-abstract: "Front page of a set of open projects about merging, shrinking and repairing the weights of language models: fair-merge, rounded-away and drafts of smaller papers."
+abstract: "Front page of a set of open projects about merging, shrinking and repairing the weights of language models: fair-merge, rounded-away, birthday-test and drafts of smaller papers."
 authors:
   - family-names: Uribe
     given-names: Edgar

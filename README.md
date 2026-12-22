@@ -11,9 +11,9 @@
 | | in one breath | state |
 |---|---|---|
 | [**fair-merge**](https://github.com/edgaruribe369/fair-merge) | **Merge a LoRA into a 16-bit model without losing the training.** An ordinary merge rounds gentle training away. Turning the change up with one factor per input column, just before rounding, brings all of it across with little noise. | tool, proof, exam with 18 models running |
-| [**rounded-away**](https://github.com/edgaruribe369/rounded-away) | **Compute a lost fine-tune back** from the badly merged file and the public original alone. With a law that says beforehand how much can come back. | tool, draft of the paper, exam almost done |
-| **birthday-test** | **Which precision was this model file really made from?** Rounding leaves marks in the numbers, and they often survive later changes. | being prepared |
-| **starting-drill** | **Why 4-bit language models stumble over the very first word**, and a cheap training drill that repairs it. | being prepared |
+| [**rounded-away**](https://github.com/edgaruribe369/rounded-away) | **Compute a lost fine-tune back** from the badly merged file and the public original alone. With a law that says beforehand how much can come back. | tool, draft of the paper, exam done (all six marks reached) |
+| [**birthday-test**](https://github.com/edgaruribe369/birthday-test) | **Was this 8- or 16-bit file once squeezed into 4 bits?** Rounding leaves marks in the numbers, and this reads them from the file alone. | tool, proofs, tests, draft of the paper. An exam on new public files is still missing |
+| **starting-drill** | **Why 4-bit language models stumble over the very first word**, and a cheap training drill that repairs it. | draft of the paper below, programs being prepared |
 
 ## Drafts of smaller papers
 
@@ -21,6 +21,7 @@ Every draft says what failed, and so does this list.
 
 | draft | what we found | what went wrong or is missing |
 |---|---|---|
+| [The Starting Drill](papers/starting-drill.pdf) | The damage of a 4-bit file sits mostly on one single prediction, the first one. Training the scales and offsets on short snippets that begin anywhere lowers the damage of the first 8 positions by 88%, at the same file size. | Our explanation missed its mark. The cause that we found later is shown on one model only, and chats don't get better. |
 | [Close Calls](papers/close-calls.pdf) | Why do mixture-of-experts models overreact to tiny rounding errors? Because the router's picks flip at close calls. We prove that such flips add damage that grows in a straight line instead of a square, and predict how many passages they touch without a fitted number. | Two of three added models missed a part of our mark, so we don't call it general. |
 | [Three Clocks, No True Time](papers/three-clocks.pdf) | How damaged is a shrunken model if the original doesn't fit into your computer? Three shrunken files can judge each other, like three clocks without a reference. | In the blind test on a 114 GB model it missed its mark (7 of 10 within 15%, 8 needed). The simplest rival won: take an 8-bit file as if it were the original (2.0% average miss). |
 | [One Test, Every Setting?](papers/forecast.pdf) | One test at 4 bits forecasts how many answers stay word for word identical at 5, 6 and 8 bits, with a formula that ecologists have used since 1981. | Tested on one chat model only, and too hopeful at 8 bits. |
