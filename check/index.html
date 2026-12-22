@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Will your LoRA survive the merge? A test in your browser</title>
+<meta name="description" content="Type in a LoRA adapter from Hugging Face and see how much of its training an ordinary 16-bit merge would round away. Runs in your browser, no login."><meta name="author" content="Edgar Uribe"><link rel="canonical" href="https://edgaruribe369.github.io/weight-lab/check/">
+<meta property="og:title" content="Will your LoRA survive the merge? A test in your browser"><meta property="og:description" content="Type in a LoRA adapter from Hugging Face and see how much of its training an ordinary 16-bit merge would round away. Runs in your browser, no login."><meta property="og:type" content="article"><meta property="og:url" content="https://edgaruribe369.github.io/weight-lab/check/">
+<style>.ask{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px 14px;margin:26px 0 18px}
+.ask label{display:block;font-weight:600;margin-bottom:6px}.ask .row{display:flex;gap:10px;flex-wrap:wrap}
+.ask input{flex:1 1 300px;min-width:0;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+.ask input:focus-visible,.ask button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ask .btn{font:inherit;font-weight:600;border:0;cursor:pointer;margin:0}.ask .btn[disabled]{opacity:.55;cursor:wait}
+.ask details{margin:14px 0 4px}.ask summary{cursor:pointer;color:var(--soft)}.ask details label{font-weight:400;margin:10px 0 6px}
+.try{margin:12px 0 4px;color:var(--soft)}.try button{font:inherit;color:var(--acc);background:none;border:0;padding:6px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#state{min-height:1.6em;margin:0 0 6px}#state.bad{background:var(--box);border-radius:10px;padding:12px 16px}
+#notes{margin:0 0 6px;color:var(--soft);font-size:.95rem}
+.head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:8px 0 4px}.pct{font-size:4.4rem;line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.head p{flex:1 1 280px;font-size:1.25rem;line-height:1.35;margin:0;text-wrap:balance}
+.bars{margin:24px 0 8px;display:grid;grid-template-columns:minmax(150px,max-content) 1fr 4.2rem;gap:12px 14px;align-items:center}
+.bars .t{height:14px;border-radius:4px;background:var(--line);overflow:hidden}.bars .t i{display:block;height:100%;width:0;background:var(--acc);border-radius:0 4px 4px 0;transition:width .5s}.bars b{font-variant-numeric:tabular-nums;font-weight:600}
+@media(prefers-reduced-motion:reduce){.bars .t i{transition:none}}
+@media(max-width:560px){.bars{grid-template-columns:1fr 4.2rem}.bars .l{grid-column:1/-1;margin-bottom:-8px}.pct{font-size:3.6rem}}
+.wide{overflow-x:auto;margin:0 0 14px}table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:600;color:var(--soft)}th:first-child,td:first-child{text-align:left}
+.do li{margin-bottom:12px}#next h2{margin-top:34px}
+</style>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#23201b;--soft:#6b6459;--line:#e4ddd1;--acc:#0b6e69;--box:#eef5f3}
+@media(prefers-color-scheme:dark){:root{--bg:#15171a;--card:#1d2024;--ink:#ece8e1;--soft:#a39c91;--line:#33373d;--acc:#6cc9c1;--box:#1b2b2b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:800px;margin:0 auto;padding:48px 22px 80px}h1{font-size:2.05rem;line-height:1.2;margin:0 0 14px;text-wrap:balance}h2{font-size:1.35rem;margin:44px 0 12px}h3{font-size:1.1rem;margin:0 0 4px}
+p{margin:0 0 14px}a{color:var(--acc)}.soft{color:var(--soft)}.lead{font-size:1.15rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px}.card p:last-child{margin:0}.card .state{color:var(--soft);font-size:.92rem;margin-top:8px}
+.plain{background:var(--box);border-radius:12px;padding:16px 20px;margin:20px 0}.plain b{display:block;margin-bottom:4px}
+.btn{display:inline-block;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;border-radius:8px;padding:10px 18px;margin:4px 10px 10px 0}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.45}footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--soft);font-size:.95rem}
+</style></head><body><main>
+<p class="soft"><a href="../">weight-lab</a></p>
+<h1>Will your training survive the merge?</h1>
+<p class="lead">Merging a LoRA into a 16-bit model rounds every weight. Gentle training can disappear in that step, and nothing warns you. Type in an adapter and see how much of it would be left.</p>
+<form class="ask" id="ask">
+<label for="adapter">LoRA adapter on Hugging Face</label>
+<div class="row"><input id="adapter" placeholder="owner/name" autocomplete="off" autocapitalize="off" spellcheck="false" required><button class="btn" id="go">Check it</button></div>
+<details id="more"><summary>Name the original model yourself</summary><label for="base">Only needed if the adapter doesn't name it, or names one that's behind a login</label><div class="row"><input id="base" placeholder="owner/name" autocomplete="off" autocapitalize="off" spellcheck="false"></div></details>
+<p class="try">Or try <button type="button" data-a="bimal2004/sql-grpo-1.5b">gentle reward training</button> or <button type="button" data-a="tharunrega/qwen2.5-1.5b-finance-dpo">stronger preference training</button></p>
+</form>
+<p id="state" role="status"></p><div id="notes"></div>
+<section id="result" hidden>
+<div class="head"><span class="pct" id="pct"></span><p id="say"></p></div>
+<div class="bars" id="bars"></div>
+<p class="soft" id="mean"></p>
+<div id="next" hidden><h2>What you can do</h2><ol class="do" id="do"></ol></div>
+<h2>Matrix by matrix</h2><p>The page reads a sample: up to twelve matrices from three layers, about half a million numbers each. “Size” is the typical change, measured in steps of the bf16 format at the same place.</p>
+<div class="wide"><table id="table"></table></div>
+</section>
+<div class="plain"><b>In plain words</b>A price list only shows whole dollars. If you raise every price by ten cents, the new list looks exactly like the old one, and the raise is gone. A 16-bit model file is such a list. Gentle training changes most numbers by less than one step of the list, so an ordinary merge rounds them back to where they were.</div>
+<h2>How the number is made</h2>
+<p>Your browser reads the small LoRA matrices and the matching parts of the original straight from Hugging Face. It does the merge, rounds like an ordinary program, and compares what was stored with what training wanted. With the original <i>g</i>, the wanted change <i>L</i> and the stored number <i>x</i>, the share that arrives is the sum of (<i>x</i> − <i>g</i>)·<i>L</i> divided by the sum of <i>L</i>². Nothing is uploaded, and there's no server behind this page.</p>
+<h2>What it can't tell you</h2>
+<ul><li><b>It looks at weights, not at answers.</b> The behavior usually suffers less than the number says. In our tests 6% in the weights went with 38% of the behavior, and 63% with 85%.</li>
+<li>It judges the merge, not the training. A low number doesn't mean that the adapter is bad.</li>
+<li>It assumes that the original is loaded in bf16, as most people do. If you load it in 32 bits <i>and</i> save the merged model in 32 bits, nothing is lost. If you load it in 32 bits and only round at the very end, the result depends on the digits that the original has below its 16 bits.</li>
+<li>Plain LoRA only: no DoRA, no extra trained layers.</li></ul>
+<h2>Where this comes from</h2>
+<p>We checked 60 public adapters made with reward or preference training. In an ordinary bf16 merge, 33 of them lose more than a tenth of their change. The cure, the proof and the test with its misses are in <a href="https://github.com/edgaruribe369/fair-merge">fair-merge</a>. And if you only have a badly merged file, <a href="https://github.com/edgaruribe369/rounded-away">rounded-away</a> can often bring the training back.</p>
+<p>That bf16 swallows gentle training was known before: see <a href="https://arxiv.org/abs/2610.41073">Gao and Gao, 2026</a>, and <a href="https://github.com/unslothai/unsloth-zoo/pull/2578">Unsloth</a>, which rounds by coin flip for this reason.</p>
+<script src="check.js"></script><script src="ui.js"></script>
+<footer>Edgar Uribe, independent researcher. Nothing here has been peer reviewed yet, and corrections are welcome: open an issue at the <a href="https://github.com/edgaruribe369/weight-lab">project</a>. Texts and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Programs: Apache 2.0.</footer>
+</main></body></html>
