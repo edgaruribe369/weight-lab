@@ -53,7 +53,8 @@
 
 | | in one breath | state |
 |---|---|---|
-| [**fix-wait**](https://github.com/edgaruribe369/fix-wait) | **How long does a finished security fix wait for the next release, and what would an even rhythm save?** Reads any git repository. | tool, proofs, 60 public projects, paper (6 of 10 marks met) |
+| [**nothing-but-rounding**](https://github.com/edgaruribe369/nothing-but-rounding) | **Does a compressed model file hold the official model, and nothing else?** Compares the stored whole numbers with the official weights, on your disk or with random pieces over the internet. | tool, tests, proofs, 4.2 billion stored numbers in 12 formats, files from the makers of nine models, paper (6 of 9 marks met) |
+| [**fix-wait**](https://github.com/edgaruribe369/fix-wait) | **How long does a finished security fix wait for the next release, and what would an even rhythm save?** Reads any git repository. | tool, proofs, 60 public projects, paper (6 of 10 marks met, corrected once) |
 | [**two-yeses**](https://github.com/edgaruribe369/two-yeses) | **Which commands may a coding agent run without asking?** A shared list of yeses that bad projects can't stretch, and an honest forecast of how often a new project will still be asked. | tool, proofs, 27,340 sessions from 2,844 projects, paper |
 
 ## Testing models and agents
