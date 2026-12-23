@@ -1,12 +1,12 @@
 # weight-lab
 
-**What can you do with the numbers inside a language model, without a data center?** Tools, small theorems and honest exams about storing, merging, shrinking and repairing model weights. Everything here ran on one laptop, but nothing depends on it.
+**What can you do with the numbers inside a language model, without a data center?** Tools, small theorems and honest exams about storing, merging, shrinking, repairing and testing language models. Everything here ran on one laptop, but nothing depends on it.
 
 **Nicer to read as a website: [edgaruribe369.github.io/weight-lab](https://edgaruribe369.github.io/weight-lab/)**
 
 **Try it in your browser: [Will your training survive the merge?](https://edgaruribe369.github.io/weight-lab/check/)** Type in a LoRA from Hugging Face and see how much of it an ordinary 16-bit merge would round away.
 
-## Projects
+## Merging, shrinking and repairing weights
 
 | | in one breath | state |
 |---|---|---|
@@ -14,6 +14,12 @@
 | [**rounded-away**](https://github.com/edgaruribe369/rounded-away) | **Compute a lost fine-tune back** from the badly merged file and the public original alone. With a law that says beforehand how much can come back. | tool, paper, two exams (all marks reached, the second one on Qwen4) |
 | [**birthday-test**](https://github.com/edgaruribe369/birthday-test) | **Was this 8- or 16-bit file once squeezed into 4 bits?** Rounding leaves marks in the numbers, and this reads them from the file alone. | tool, proofs, tests, draft of the paper. An exam on new public files is still missing |
 | **starting-drill** | **Why 4-bit language models stumble over the very first word**, and a cheap training drill that repairs it. | draft of the paper below, programs being prepared |
+
+## Testing models and agents
+
+| | in one breath | state |
+|---|---|---|
+| [**points-that-travel**](https://github.com/edgaruribe369/points-that-travel) | **A new harness brings an agent five points more with one model. How many arrive with yours?** Reads that share from a leaderboard, even if every task was run only once, and says which reruns may count. | tool, tests, data of 14 public boards, paper, two exams (5 of 22 marks missed) |
 
 ## Drafts of smaller papers
 
