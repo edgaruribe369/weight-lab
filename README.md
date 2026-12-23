@@ -10,8 +10,8 @@
 
 | | in one breath | state |
 |---|---|---|
-| [**fair-merge**](https://github.com/edgaruribe369/fair-merge) | **Merge a LoRA into a 16-bit model without losing the training.** An ordinary merge rounds gentle training away. Turning the change up with one factor per input column, just before rounding, brings all of it across with little noise. | tool, proof, exam with 18 models running |
-| [**rounded-away**](https://github.com/edgaruribe369/rounded-away) | **Compute a lost fine-tune back** from the badly merged file and the public original alone. With a law that says beforehand how much can come back. | tool, draft of the paper, two exams done (all marks reached, the second one on Qwen4) |
+| [**fair-merge**](https://github.com/edgaruribe369/fair-merge) | **Merge a LoRA into a 16-bit model without losing the training.** An ordinary merge rounds gentle training away. Turning the change up with one factor per input column, just before rounding, brings all of it across with little noise. For models that have to stay in bf16: if fp16 is possible, an ordinary fp16 merge is closer still. | tool, proof, paper, two exams. With 18 models the main mark was reached and two of four others were missed. On Qwen4 the main mark was missed |
+| [**rounded-away**](https://github.com/edgaruribe369/rounded-away) | **Compute a lost fine-tune back** from the badly merged file and the public original alone. With a law that says beforehand how much can come back. | tool, paper, two exams (all marks reached, the second one on Qwen4) |
 | [**birthday-test**](https://github.com/edgaruribe369/birthday-test) | **Was this 8- or 16-bit file once squeezed into 4 bits?** Rounding leaves marks in the numbers, and this reads them from the file alone. | tool, proofs, tests, draft of the paper. An exam on new public files is still missing |
 | **starting-drill** | **Why 4-bit language models stumble over the very first word**, and a cheap training drill that repairs it. | draft of the paper below, programs being prepared |
 
