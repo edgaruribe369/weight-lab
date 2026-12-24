@@ -80,6 +80,7 @@ Everything below is a lab note: a working draft with its program, its data and i
 
 | | in one breath | state |
 |---|---|---|
+| [**parrot-wage**](https://github.com/edgaruribe369/parrot-wage) | **How much does a reward pay somebody who never reads the question?** Counts it for a file of practice tasks, and tests any reward function without knowing the trick. | tool, tests, proofs, seven published training mixes of three makers, paper (20 of 24 marks met, one of eight main marks missed) |
 | [**read-dont-rerun**](https://github.com/edgaruribe369/read-dont-rerun) | **Did a model get worse after compression, a training or a move to another server?** Let it read the graded answers that you already have. Two numbers come out, and the truth lies between them, before the new version has written a word. | tool, tests, data, paper, proofs, exams (three more are sealed and not run yet) |
 | [**points-that-travel**](https://github.com/edgaruribe369/points-that-travel) | **A new harness brings an agent five points more with one model. How many arrive with yours?** Reads that share from a leaderboard, even if every task was run only once, and says which reruns may count. | tool, tests, data of 14 public boards, paper, two exams (5 of 22 marks missed) |
 
