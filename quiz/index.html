@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Does your quiz give itself away?</title>
+<meta name="description" content="Paste a multiple-choice quiz and see how often the longest answer is the right one. Free, nothing to install, and your questions stay on your computer."><meta name="author" content="Edgar Uribe"><link rel="canonical" href="https://edgaruribe369.github.io/weight-lab/quiz/">
+<meta property="og:title" content="Does your quiz give itself away?"><meta property="og:description" content="Paste a multiple-choice quiz and see how often the longest answer is the right one. Free, nothing to install, and your questions stay on your computer."><meta property="og:type" content="article"><meta property="og:url" content="https://edgaruribe369.github.io/weight-lab/quiz/">
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#23201b;--soft:#6b6459;--line:#e4ddd1;--acc:#0b6e69;--box:#eef5f3}
+@media(prefers-color-scheme:dark){:root{--bg:#15171a;--card:#1d2024;--ink:#ece8e1;--soft:#a39c91;--line:#33373d;--acc:#6cc9c1;--box:#1b2b2b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:800px;margin:0 auto;padding:48px 22px 80px}h1{font-size:2.05rem;line-height:1.2;margin:0 0 14px;text-wrap:balance}h2{font-size:1.35rem;margin:44px 0 12px}h3{font-size:1.1rem;margin:0 0 4px}
+p{margin:0 0 14px}a{color:var(--acc)}.soft{color:var(--soft)}.lead{font-size:1.15rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px}.card p:last-child{margin:0}.card .state{color:var(--soft);font-size:.92rem;margin-top:8px}
+.plain{background:var(--box);border-radius:12px;padding:16px 20px;margin:20px 0}.plain b{display:block;margin-bottom:4px}
+h3.group{font-size:1.15rem;margin:34px 0 12px}
+.btn{display:inline-block;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;border-radius:8px;padding:10px 18px;margin:4px 10px 10px 0}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.45}footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--soft);font-size:.95rem}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:26px 0}
+textarea{width:100%;min-height:210px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:12px 14px;resize:vertical}
+textarea:focus-visible,button:focus-visible,summary:focus-visible,label.file:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}.row button,label.file{font-family:inherit;font-size:1rem;font-weight:600;line-height:1.2;border-radius:8px;padding:11px 18px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+.row button.main{background:var(--acc);color:var(--bg)}label.file input{position:absolute;opacity:0;width:1px;height:1px}
+.drop{outline:3px dashed var(--acc);outline-offset:4px}
+.nums{display:flex;flex-wrap:wrap;gap:28px;margin:6px 0 18px}.nums div{min-width:150px}.nums b{display:block;font-size:2.9rem;line-height:1.1;font-weight:650;letter-spacing:-.02em}.nums .second b{color:var(--soft)}
+.verdict{border-radius:12px;padding:14px 18px;margin:0 0 22px;background:var(--box);font-size:1.08rem}.verdict b{display:block}
+.bars{margin:0 0 8px;padding:0;list-style:none}.bars li{display:grid;grid-template-columns:9.5em 1fr 3.4em;align-items:center;gap:10px;margin:0 0 7px;font-size:.97rem}
+.track{position:relative;height:20px}.track i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:0 4px 4px 0;min-width:2px}.track u{position:absolute;top:-5px;bottom:-5px;border-left:2px dashed var(--soft)}
+.bars .n{text-align:right;font-variant-numeric:tabular-nums}
+.fix{list-style:none;margin:0;padding:0}.fix li{border-top:1px solid var(--line);padding:12px 0}.fix .q{font-weight:600}.fix .a{color:var(--soft);font-size:.95rem}
+table{border-collapse:collapse;width:100%;font-size:.97rem}th,td{text-align:right;padding:7px 8px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}thead th{color:var(--soft);font-weight:500;border-top:0}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}ol li,ul.t li{margin:0 0 8px}
+@media(max-width:520px){.bars li{grid-template-columns:7em 1fr 3em;font-size:.9rem}.nums b{font-size:2.3rem}}
+</style></head><body><main>
+<h1>Does your quiz give itself away?</h1>
+<p class="lead">In many multiple-choice quizzes the right answer is the longest one. Then somebody who understands nothing can still do well. This page counts how far that trick gets in yours.</p>
+<div class="plain"><b>How it works</b><ol style="margin:0;padding-left:1.3em"><li>Paste your questions with their right answers, or choose a file.</li><li>Press Count.</li><li>You see how often the longest answer is right, and which questions to repair first.</li></ol></div>
+<div class="tool" id="tool">
+<label for="in"><b>Your questions</b></label>
+<textarea id="in" spellcheck="false" placeholder="1. Why does bread rise?
+A) The flour melts
+B) Yeast makes carbon dioxide, which gets trapped in the dough
+C) The water boils
+Answer: B"></textarea>
+<div class="row"><button class="main" id="go" type="button">Count</button><label class="file">Choose a file<input type="file" id="file" accept=".txt,.csv,.tsv,.json,.jsonl,.gift,.md,text/plain"></label><button id="try" type="button">Try an example</button></div>
+<p class="soft" style="margin:12px 0 0">Your questions stay on your computer. The page counts in your browser and sends nothing.</p>
+</div>
+<div id="out" aria-live="polite"></div>
+<h2>Why is the right answer so often the longest?</h2>
+<p>A right answer has to be completely true, so it collects conditions and details. A wrong one is quickly invented. Teachers have known this trap for a long time. Language models fall into it, too: in 21 of the 26 exams written by models that we counted, the longest answer was right at least one and a half times as often as guessing, and in two of them in seven of ten questions. The paper with the full count is on its way.</p>
+<h2>How to repair it</h2>
+<ol>
+<li><b>Give all answers of a question the same length.</b> If they have exactly the same number of letters, length can't tell anything.</li>
+<li><b>Give them the same look.</b> Right answers have more “and”s and commas, wrong ones more words like “always” and “only”. Put as many of them into the wrong answers as into the right one.</li>
+<li><b>Write more wrong answers than you need.</b> It's easier to keep the three that fit than to stretch the three you have.</li>
+<li><b>Don't just make the wrong ones longer.</b> Then the shortest answer is right, and that's the same trick again.</li>
+</ol>
+<h2>What your file can look like</h2>
+<details><summary>Plain text</summary><p>Questions with lettered answers and a line such as “Answer: B”. A star in front of the right answer works, too, and so does an answer key at the end (“1. B 2. C”).</p></details>
+<details><summary>Moodle: GIFT and Aiken</summary><p>Export your question bank in one of these two formats and choose the file. Questions with several right answers, true or false, and free text are left out.</p></details>
+<details><summary>Table: CSV</summary><p>One question per line, with columns such as question, A, B, C, D, answer. The answer can be a letter, a number or the text itself.</p></details>
+<details><summary>JSON or one JSON object per line</summary><p>For exams for language models: options (or choices) and answer (or label, gold, answerKey …).</p></details>
+
+<footer>Edgar Uribe, independent researcher. Nothing here has been peer reviewed yet, and corrections are welcome: open an issue at the <a href="https://github.com/edgaruribe369/weight-lab">project</a>. Texts and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Programs: Apache 2.0.</footer>
+</main><script>
+// Does a multiple-choice quiz give its answers away by their length?  Reading and counting, no network, no dependencies.
+"use strict";
+const Quiz = (() => {
+  const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const word = (list, flags) => new RegExp(`(?<![\\p{L}\\p{N}_])(?:${list})(?![\\p{L}\\p{N}_])`, flags);
+  const AND = new RegExp(word("and", "iu").source + "|&", "giu"), STRONG = word("always|never|only|all|every|any|none|must|completely|entirely|solely|exclusively|fully|guarantee[\\p{L}\\p{N}_]*|eliminat[\\p{L}\\p{N}_]*|impossible|regardless", "iu"), CAREFUL = word("may|can|could|might|often|usually|typically|generally|some|potential[\\p{L}\\p{N}_]*|possible|likely|such as|including", "iu");
+  const size = t => [...t].length;                                     // letters as people count them, also for emoji and accents
+
+  // ---------- reading ----------
+  function csv(text, sep) {
+    const rows = []; let row = [], cell = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; } else cell += c; }
+      else if (c === '"' && cell === "") quoted = true;
+      else if (c === sep) { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+      else cell += c;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(r => r.some(c => c.trim() !== ""));
+  }
+  const plain = k => k.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const OPTION_KEYS = ["options", "choices", "candidates", "endings", "answeroptions", "answerchoices", "possibleanswers", "alternatives", "answers"];
+  const ANSWER_KEYS = ["answer", "answerkey", "correctanswer", "rightanswer", "correct", "right", "correctoption", "correctchoice", "answeridx", "answerindex", "correctindex", "correctansweridx", "correctanswerindex", "gold", "label", "target", "solution", "cop", "expectedanswer", "answerletter", "key"];
+  const QUESTION_KEYS = ["question", "stem", "prompt", "questiontext", "query", "text", "title", "ctx", "goal"];
+  const LETTER_SETS = [n => LETTERS[n].toLowerCase(), n => "option" + LETTERS[n].toLowerCase(), n => "option" + (n + 1), n => "option" + n, n => "choice" + LETTERS[n].toLowerCase(), n => "choice" + (n + 1), n => "choice" + n, n => "answer" + LETTERS[n].toLowerCase(), n => "answer" + (n + 1), n => "op" + LETTERS[n].toLowerCase(), n => "sol" + (n + 1), n => "ending" + n];
+  const words = v => typeof v === "string" ? v : typeof v === "number" ? String(v) : v && typeof v === "object" ? words(v.text ?? v.content ?? v.value ?? v.option ?? v.answer ?? "") : "";
+
+  function options(row, by) {                                            // -> {options, labels, right?} or null
+    for (const k of OPTION_KEYS) {
+      let v = row[by[k]]; if (v === undefined || v === null || v === "") continue;
+      if (typeof v === "string" && /^\s*[\[{]/.test(v)) { try { v = JSON.parse(v); } catch { continue; } }
+      if (Array.isArray(v) && v.length > 1) {
+        const marked = v.findIndex(o => o && typeof o === "object" && [o.correct, o.is_correct, o.isCorrect, o.right].some(x => x === true || x === 1));
+        return { options: v.map(words), labels: v.map(o => o && typeof o === "object" ? String(o.label ?? o.key ?? o.id ?? o.letter ?? "") : ""), right: marked < 0 ? undefined : marked };
+      }
+      if (v && typeof v === "object") {
+        if (Array.isArray(v.text)) return { options: v.text.map(words), labels: (v.label || []).map(String) };
+        const e = Object.entries(v).filter(([, t]) => typeof t === "string" || typeof t === "number"); if (e.length > 1) return { options: e.map(([, t]) => String(t)), labels: e.map(([l]) => l) };
+      }
+    }
+    const wrong = Object.keys(row).filter(k => /^(distractor|incorrect|wrong)/.test(plain(k)));                       // one right text, several wrong ones
+    const truth = ["correctanswer", "rightanswer", "correct", "answer"].map(k => row[by[k]]).find(v => typeof v === "string" && v.trim());
+    if (wrong.length && truth) { const w = wrong.flatMap(k => Array.isArray(row[k]) ? row[k].map(words) : [words(row[k])]).filter(t => t.trim()); if (w.length) return { options: [truth, ...w], labels: [], right: 0 }; }
+    for (const f of LETTER_SETS) {
+      const o = []; for (let n = 0; n < 12; n++) { const v = row[by[f(n)]]; if (v === undefined || v === null || String(v).trim() === "") { if (n === 0 && f(0).endsWith("0")) break; break; } o.push(words(v)); }
+      if (o.length > 1) return { options: o, labels: [] };
+    }
+    return null;
+  }
+  function place(v, o, labels) {                                         // -> index, {number} if it may be counted from 0 or 1, or null
+    if (Array.isArray(v)) { if (v.length === o.length && v.every(x => x === 0 || x === 1 || x === true || x === false)) { const i = v.findIndex(Boolean); return i < 0 ? null : i; } return v.length === 1 ? place(v[0], o, labels) : null; }
+    if (v === undefined || v === null || typeof v === "boolean") return null;
+    const t = String(v).trim(), same = labels.findIndex(l => l && l === t); if (same >= 0) return same;
+    if (typeof v === "number" || /^\d+$/.test(t)) { const exact = o.indexOf(t); return typeof v === "string" && exact >= 0 && !/^\d$/.test(t) ? exact : { number: Number(t) }; }
+    if (o.includes(t)) return o.indexOf(t);
+    const m = t.match(/^[(\[]?([A-Za-z])[)\].:]?(\s|$)/); if (m && LETTERS.indexOf(m[1].toUpperCase()) < o.length && (t.length <= 3 || /^[(\[]?[A-Za-z][)\].:]/.test(t))) return LETTERS.indexOf(m[1].toUpperCase());
+    const low = o.findIndex(x => x.trim().toLowerCase() === t.toLowerCase()); return low < 0 ? null : low;
+  }
+  function table(rows) {
+    const out = [], bad = []; let numbers = [];
+    rows.forEach((row, n) => {
+      if (!row || typeof row !== "object") { bad.push(n + 1); return; }
+      const by = {}; for (const k of Object.keys(row)) by[plain(k)] ??= k;
+      const x = options(row, by); if (!x) { bad.push(n + 1); return; }
+      x.options = x.options.map(t => t.trim()); let r = x.right;
+      if (r === undefined) for (const k of ANSWER_KEYS) { if (row[by[k]] === undefined) continue; r = place(row[by[k]], x.options, x.labels || []); if (r !== null) break; }
+      if (r === undefined || r === null || x.options.length < 2 || x.options.some(t => t === "")) { bad.push(n + 1); return; }
+      const q = QUESTION_KEYS.map(k => row[by[k]]).find(v => v !== undefined && words(v).trim()); const e = { question: q === undefined ? "" : words(q).trim(), options: x.options, right: r }; if (typeof r === "object") numbers.push(e); out.push(e);
+    });
+    if (numbers.length) {                                                // counted from 0 or from 1?  Decided once for the whole file
+      const v = numbers.map(e => e.right.number), top = numbers.some(e => e.right.number === e.options.length), one = !v.includes(0) && (top || numbers.length >= 12);
+      for (const e of numbers) { const i = e.right.number - (one ? 1 : 0); e.right = i < e.options.length && i >= 0 ? i : -1; }
+      out.forEach((e, i) => { if (e.right === -1) bad.push(i + 1); });
+    }
+    return { exam: out.filter(e => e.right >= 0), bad };
+  }
+  function gift(text) {                                                  // Moodle: question { =right ~wrong ~wrong }
+    const out = [], bad = []; let n = 0; text = text.replace(/^\s*\/\/.*$/gm, "").replace(/^\s*\$CATEGORY:.*$/gm, "");
+    const hide = s => s.replace(/\\([~=#{}:])/g, (_, c) => String.fromCharCode(0xE000 + c.charCodeAt(0))), show = s => s.replace(/[\uE000-\uE0FF]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xE000)).trim();
+    for (const m of hide(text).matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+      n++; const o = [...m[2].matchAll(/([=~])\s*((?:%-?[\d.]+%)?)([^=~]*)/g)].map(p => ({ text: show(p[3].replace(/#[\s\S]*$/, "")), right: p[1] === "=" || p[2] === "%100%" })), r = o.filter(x => x.right);
+      if (o.length < 2 || r.length !== 1 || o.some(x => !x.text)) { bad.push(n); continue; }
+      out.push({ question: show(m[1].replace(/::[^:]*::/, "").replace(/\[(html|moodle|plain|markdown)\]/, "").trim().split(/\n\s*\n/).pop()), options: o.map(x => x.text), right: o.findIndex(x => x.right) });
+    }
+    return { exam: out, bad };
+  }
+  function lines(text) {                                                 // "1. Question / A) ... / B) ... / Answer: B", also a star or (correct) at the right option, or an answer key at the end
+    const OPT = /^\s*(\*|✓|✔|\[x\]|\[ \])?\s*[(\[]?([A-Ha-h])[)\].:]\s+(.+?)\s*$/, ANS = /^\s*(?:the\s+)?(?:correct\s+|right\s+)?(?:answer|answers|key|correct|solution|respuesta|solución|antwort|lösung|réponse|risposta|resposta)(?:\s+correct[ao]?)?\s*(?:is)?\s*[:=\-]?\s*[(\[]?([A-Ha-h])[)\].:]?(?:\s.*)?$/i, NUM = /^\s*(?:question\s*|q)?(\d+)\s*[.):]\s*(.*)$/i;
+    const out = [], bad = [], key = {}; let head = [], cur = null, inKey = false;
+    const close = () => { if (cur) { out.push(cur); cur = null; } };
+    for (const raw of text.split(/\r?\n/)) {
+      const line = raw.trimEnd(); if (/^\s*(answer\s*key|answers|key|solutions?)\s*:?\s*$/i.test(line)) { close(); inKey = true; continue; }
+      if (inKey) { for (const m of line.matchAll(/(\d+)\s*[.):\-]?\s*[(\[]?([A-Ha-h])\b/g)) key[m[1]] = LETTERS.indexOf(m[2].toUpperCase()); continue; }
+      const a = line.match(ANS); if (a && cur && cur.options.length > 1) { cur.right = LETTERS.indexOf(a[1].toUpperCase()); close(); continue; }
+      const o = line.match(OPT), at = o ? LETTERS.indexOf(o[2].toUpperCase()) : -1;
+      if (o && at === (cur ? cur.options.length : 0)) {
+        if (!cur) { const h = head.join(" ").trim(), m = h.match(NUM); cur = { number: m ? m[1] : null, question: m ? m[2] : h, options: [], right: -1 }; head = []; }
+        let t = o[3], star = Boolean(o[1]) && o[1] !== "[ ]"; const end = t.match(/^(.*?)\s*(?:\*|✓|✔|\((?:correct|right|richtig|correcta|correcto|juste|corretta|correta)\)|\[(?:correct|x)\])$/i); if (end) { t = end[1]; star = true; } const bold = t.match(/^\*\*(.+)\*\*$/); if (bold) { t = bold[1]; star = true; }
+        if (star) cur.right = cur.options.length; cur.options.push(t.trim()); continue;
+      }
+      if (line.trim() === "") { if (cur && cur.options.length > 1 && cur.right >= 0) close(); continue; }
+      if (cur && cur.options.length > 1) close();
+      if (cur) { cur.options[cur.options.length - 1] += " " + line.trim(); continue; }
+      if (NUM.test(line)) head = []; head.push(line.trim());
+    }
+    close();
+    out.forEach((e, i) => { if (e.right < 0) { const k = key[e.number ?? String(i + 1)]; if (k !== undefined) e.right = k; } });
+    const good = out.filter((e, i) => { const ok = e.options.length > 1 && e.right >= 0 && e.right < e.options.length; if (!ok) bad.push(e.number ? Number(e.number) : i + 1); return ok; }); return { exam: good.map(({ question, options, right }) => ({ question, options, right })), bad };
+  }
+  function read(text) {                                                  // -> {exam: [{question, options, right}], bad: [numbers of what couldn't be read], format}
+    text = text.replace(/^\uFEFF/, ""); const s = text.trim(); if (!s) return { exam: [], bad: [], format: "" };
+    if (/^[\[{]/.test(s) && !/^\[ ?x?\]/i.test(s)) {
+      let v = null; try { v = JSON.parse(s); } catch { /* one object per line? */ }
+      if (v && !Array.isArray(v)) v = Object.values(v).find(x => Array.isArray(x) && x.length && typeof x[0] === "object" && !x[0].text) || [v];
+      if (!v) { const bad = []; v = s.split(/\r?\n/).filter(l => l.trim()).map((l, i) => { try { return JSON.parse(l); } catch { bad.push(i + 1); return null; } }); if (bad.length === v.length) v = null; }
+      if (v) return { ...table(v), format: "JSON" };
+    }
+    if (/\{[^{}]*=[^{}]*~|\{[^{}]*~[^{}]*=/.test(s)) return { ...gift(s), format: "Moodle GIFT" };
+    const first = s.split(/\r?\n/)[0];
+    for (const sep of ["\t", ";", ","]) if (first.split(sep).length > 3) { const r = csv(s, sep), h = r[0].map(x => x.trim()), x = table(r.slice(1).map(c => Object.fromEntries(h.map((k, i) => [k, c[i] ?? ""])))); if (x.exam.length) return { ...x, format: sep === "\t" ? "table with tabs" : "CSV" }; }
+    return { ...lines(s), format: "text" };
+  }
+
+  // ---------- counting ----------
+  function ranks(o, r) { const l = o.map(size), more = l.filter(x => x > l[r]).length, tied = l.filter(x => x === l[r]).length; return o.map((_, k) => k >= more && k < more + tied ? 1 / tied : 0); }   // 0 = longest, ties shared
+  function random(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function count(exam) {
+    const n = exam.length, R = exam.map(e => ranks(e.options, e.right)), hits = R.reduce((s, r) => s + r[0], 0), short = R.reduce((s, r) => s + r[r.length - 1], 0), guess = exam.reduce((s, e) => s + 1 / e.options.length, 0) / n;
+    // how often would lots do as well?  The right place of every question is drawn again; up to 4,000 times
+    const all = exam.map(e => e.options.map((_, i) => ranks(e.options, i)[0])), rnd = random(1), tries = Math.min(4000, Math.ceil(4e7 / Math.max(n, 1) / 10)); let as = 0;
+    for (let t = 0; t < tries; t++) { let s = 0; for (const a of all) s += a[Math.floor(rnd() * a.length)]; if (s >= hits - 1e-9) as++; }
+    const by = {}; exam.forEach((e, i) => { const k = e.options.length, b = by[k] ??= { n: 0, shares: Array(k).fill(0) }; b.n++; R[i].forEach((x, j) => b.shares[j] += x); }); for (const b of Object.values(by)) b.shares = b.shares.map(x => x / b.n);
+    return { n, guess, longest: hits / n, shortest: short / n, chance: (as + 1) / (tries + 1), error: 1.96 * Math.sqrt(Math.max(hits / n * (1 - hits / n), 1e-12) / n), by };
+  }
+  function littleWords(exam, near = .05, least = 15) {                    // right and wrong options of nearly the same length: which one has more of something?
+    const kinds = { and: t => (t.match(AND) || []).length, strong: t => +STRONG.test(t), careful: t => +CAREFUL.test(t), comma: t => (t.match(/,/g) || []).length }, out = {};
+    for (const [name, f] of Object.entries(kinds)) {
+      let right = 0, wrong = 0; const means = [];
+      for (const { options: o, right: r } of exam) { const a = size(o[r]), w = o.filter((t, i) => i !== r && Math.abs(size(t) - a) <= near * a); if (a < least || !w.length) continue; const d = w.map(t => Math.sign(f(o[r]) - f(t))); right += d.filter(x => x > 0).length; wrong += d.filter(x => x < 0).length; means.push(d.reduce((s, x) => s + x, 0) / d.length); }
+      const n = means.length, m = n ? means.reduce((s, x) => s + x, 0) / n : 0, v = n ? means.reduce((s, x) => s + (x - m) ** 2, 0) / n : 0; out[name] = { right, wrong, z: v > 0 ? m / Math.sqrt(v / n) : 0 };
+    }
+    return out;
+  }
+  function sticksOut(exam) {                                              // questions whose right option is clearly the longest, the worst first
+    return exam.map((e, i) => { const w = Math.max(...e.options.filter((_, j) => j !== e.right).map(size)), a = size(e.options[e.right]); return { i, question: e.question, right: e.options[e.right], letters: a, next: w, ratio: a / Math.max(w, 1) }; }).filter(x => x.ratio >= 1.15 && x.letters - x.next >= 5).sort((x, y) => y.ratio - x.ratio);
+  }
+  return { read, count, littleWords, sticksOut, size };
+})();
+
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id), pct = x => (100 * x).toFixed(0) + "%", el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+  const NTH = ["longest", "second longest", "third longest", "fourth longest", "fifth longest", "sixth longest", "seventh longest", "eighth longest"];
+  const name = (k, n) => k === n - 1 ? "shortest" : NTH[k] || (k + 1) + "th longest", many = (n, w) => n.toLocaleString("en-US") + " " + w + (n === 1 ? "" : "s");
+  const EXAMPLE = `1. Why do we see lightning before we hear thunder?
+A) Thunder starts later
+B) Light travels through air much faster than sound does
+C) Clouds hold back the sound
+D) Our ears are slow
+Answer: B
+
+2. What does a vaccine do?
+A) It shows the immune system a harmless part of a germ, so that it can react faster later
+B) It kills all germs in the body
+C) It replaces the blood
+D) It always cools the body
+Answer: A
+
+3. What causes the seasons?
+A) The Moon
+B) Sunspots and solar storms that come back every year
+C) The tilt of the Earth's axis
+D) The distance to the Sun
+Answer: C
+
+4. Why does ice float?
+A) Ice is warmer than water
+B) Ice has no weight
+C) Air pulls it up
+D) Water expands when it freezes, so ice is less dense than liquid water
+Answer: D
+
+5. Which of these animals is a mammal?
+A) Shark
+B) Dolphin
+C) Crocodile
+D) Penguin
+Answer: B
+
+6. Why should every website get its own password?
+A) Websites forbid the same one
+B) Long passwords are slow
+C) If one website is broken into, the thieves can't use the password anywhere else
+D) Browsers only remember one
+Answer: C
+
+7. What is a light-year?
+A) The distance that light travels in one year
+B) The time that light needs from the Sun to us and back
+C) A very bright year
+D) The age of a star
+Answer: A
+
+8. Why does metal feel colder than wood in the same room?
+A) Metal is always colder
+B) Wood makes heat
+C) Metal has more air in it
+D) Metal takes the heat out of your hand more quickly and lets it flow away
+Answer: D
+
+9. What do plants take from the air to make sugar?
+A) Oxygen
+B) Carbon dioxide
+C) Nitrogen
+D) Helium
+Answer: B
+
+10. What happens when you guess on a test with four answers each?
+A) You get about a quarter of the questions right
+B) You get none right
+C) You get half right
+D) You get all right
+Answer: A`;
+  function show(r) {
+    const out = $("out"); out.replaceChildren(); const card = el("div", undefined, "tool"); out.append(card);
+    if (!r.exam.length) { card.append(el("h2", "I couldn't find any questions"), el("p", r.bad.length ? "I found something that looks like " + many(r.bad.length, "question") + ", but no right answer. Add a line such as “Answer: B” to every question, or put a star in front of the right answer." : "Paste questions with lettered answers and a line such as “Answer: B”, or press “Try an example” to see what it can look like.")); return; }
+    const c = Quiz.count(r.exam), times = c.longest / c.guess, k = Object.keys(c.by).map(Number), h = el("h2", "Your quiz: " + many(c.n, "question")); h.style.marginTop = "0"; card.append(h);
+    const nums = el("div", undefined, "nums"), stat = (v, t, cls) => { const d = el("div", undefined, cls); d.append(el("b", v), el("span", t)); return d; }; nums.append(stat(pct(c.longest), "right by always taking the longest answer"), stat(pct(c.guess), "right by guessing", "second")); card.append(nums);
+    const sure = c.chance < .01, v = el("div", undefined, "verdict"), odds = c.chance < .001 ? "fewer than 1 in 1,000" : c.chance < .01 ? "about " + Math.round(1000 * c.chance) + " in 1,000" : "about " + Math.round(100 * c.chance) + " in 100"; let title, text;
+    const best = Math.max(...Object.values(c.by).filter(b => b.n >= 40).map(b => Math.max(...b.shares) * b.shares.length), 0), low = Object.values(c.by).filter(b => b.n >= 40).sort((a, b) => b.n - a.n)[0];
+    if (sure && times >= 1.25) { title = "▲ Yes, it gives answers away."; text = "The longest answer is right " + times.toFixed(1) + " times as often as guessing. Of fair quizzes, " + odds + " would get there by luck."; }
+    else if (sure) { title = "● A small leak."; text = "The longest answer is right a little more often than guessing (" + times.toFixed(2) + " times). That helps a guesser only a little."; }
+    else if (low && best >= 1.35 && Math.sqrt(low.n) * (Math.max(...low.shares) - 1 / low.shares.length) / Math.sqrt((1 - 1 / low.shares.length) / low.shares.length) > 3.5) { const i = low.shares.indexOf(Math.max(...low.shares)); title = "▲ Yes, but not through the longest answer."; text = "The " + name(i, low.shares.length) + " answer is right in " + pct(low.shares[i]) + " of the questions. Somebody who notices that needs no knowledge either."; }
+    else if (c.n < 30 && times >= 1.25) { title = "● Perhaps. There are too few questions to be sure."; text = "The longest answer is right more often than guessing, but with " + many(c.n, "question") + " that can be luck: it happens in " + odds + " fair quizzes. Paste more questions of the same writer."; }
+    else if (c.n < 30) { title = "✓ I see no leak, but there are only " + many(c.n, "question") + "."; text = "Paste more questions of the same writer to be surer."; }
+    else { title = "✓ No sign of a leak in the lengths."; text = "The longest answer is right about as often as guessing."; }
+    v.append(el("b", title), el("span", text)); card.append(v);
+    const main = Object.values(c.by).sort((a, b) => b.n - a.n)[0], K = main.shares.length, top = Math.max(...main.shares, 1.6 / K);
+    card.append(el("h3", "How long is the right answer?"), el("p", (k.length > 1 ? "The " + many(main.n, "question") + " with " + K + " answers. " : "") + "Share of questions in which the right answer is …", "soft")); const ul = el("ul", undefined, "bars");
+    main.shares.forEach((s, i) => { const li = el("li"), t = el("div", undefined, "track"), b = document.createElement("i"), u = document.createElement("u"); b.style.width = 100 * s / top + "%"; u.style.left = 100 / K / top + "%"; t.append(b, u); li.title = "about " + Math.round(s * main.n) + " of " + main.n + " questions"; li.append(el("span", "the " + name(i, K)), t, el("span", pct(s), "n")); ul.append(li); }); card.append(ul, el("p", "Dashed line: a fair quiz, " + pct(1 / K) + " each.", "soft"));
+    const w = Quiz.littleWords(r.exam), R = [["and", "more “and”s"], ["comma", "more commas"], ["careful", "a careful word (may, often, some)"], ["strong", "a strong word (always, only, all)"]].filter(([n]) => w[n].right + w[n].wrong >= 12 && Math.abs(w[n].z) > 2.5);
+    if (R.length) { card.append(el("h3", "Little words that give it away"), el("p", "Right and wrong answers of the same question and nearly the same length: which one has …", "soft")); const t = el("table"), th = el("thead"), tr = el("tr"); tr.append(el("th", ""), el("th", "the right one"), el("th", "the wrong one")); th.append(tr); t.append(th); const tb = el("tbody"); for (const [n, l] of R) { const x = el("tr"); x.append(el("td", l), el("td", w[n].right.toLocaleString("en-US") + " times"), el("td", w[n].wrong.toLocaleString("en-US") + " times")); tb.append(x); } t.append(tb); card.append(t); }
+    const f = Quiz.sticksOut(r.exam); if (f.length) { const h3 = el("h3", "Repair these first"); h3.style.marginTop = "26px"; card.append(h3, el("p", "In " + many(f.length, "question") + " the right answer sticks out as the longest. " + (f.length > 8 ? "Here are the eight clearest." : ""), "soft")); const l = el("ul", undefined, "fix"); for (const x of f.slice(0, 8)) { const li = el("li"); li.append(el("div", x.question ? (x.question.length > 160 ? x.question.slice(0, 157) + "…" : x.question) : "Question " + (x.i + 1), "q"), el("div", "Right: " + (x.right.length > 200 ? x.right.slice(0, 197) + "…" : x.right), "a"), el("div", x.letters + " letters. The longest wrong answer has " + x.next + ".", "a")); l.append(li); } card.append(l); }
+    if (r.bad.length) card.append(el("p", "I couldn't read " + many(r.bad.length, "question") + " (number " + r.bad.slice(0, 12).join(", ") + (r.bad.length > 12 ? " …" : "") + "): no right answer found, or an empty one. They aren't counted.", "soft"));
+  }
+  const run = () => { show(Quiz.read($("in").value)); $("out").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };
+  const load = f => f.text().then(t => { if (t.length > 300000) { $("in").value = "(" + f.name + ", too long to show here)"; show(Quiz.read(t)); $("out").scrollIntoView(); } else { $("in").value = t; run(); } });
+  $("go").addEventListener("click", run); $("try").addEventListener("click", () => { $("in").value = EXAMPLE; run(); }); $("file").addEventListener("change", e => { if (e.target.files[0]) load(e.target.files[0]); e.target.value = ""; });
+  const T = $("tool"); for (const n of ["dragover", "dragenter"]) T.addEventListener(n, e => { e.preventDefault(); T.classList.add("drop"); }); T.addEventListener("dragleave", () => T.classList.remove("drop")); T.addEventListener("drop", e => { e.preventDefault(); T.classList.remove("drop"); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); });
+})();
+</script></body></html>

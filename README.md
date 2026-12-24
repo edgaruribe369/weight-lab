@@ -6,6 +6,8 @@
 
 **Try it in your browser: [Will your training survive the merge?](https://edgaruribe369.github.io/weight-lab/check/)** Type in a LoRA from Hugging Face and see how much of it an ordinary 16-bit merge would round away.
 
+**For teachers and exam makers: [Does your quiz give itself away?](https://edgaruribe369.github.io/weight-lab/quiz/)** Paste a multiple-choice quiz and see how often the longest answer is the right one. Your questions stay in your browser.
+
 ## Start here
 
 New here? Begin with these three. They are drafts, too, and not peer reviewed, but they show best what this lab does.
