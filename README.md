@@ -6,9 +6,23 @@
 
 **Try it in your browser: [Will your training survive the merge?](https://edgaruribe369.github.io/weight-lab/check/)** Type in a LoRA from Hugging Face and see how much of it an ordinary 16-bit merge would round away.
 
+## Start here
+
+New here? Begin with these three. They are drafts, too, and not peer reviewed, but they show best what this lab does.
+
+| paper | in one breath | program |
+|---|---|---|
+| [**Same Answers, Silent Alarm**](papers/same-answers-silent-alarm.pdf) | Some tools that shrink a language model turn everything inside it. The answers stay the same, so nobody notices, but a safety alarm that was plugged into the model goes blind. The program compares the two files and repairs what is plugged in. | [plugcheck](https://github.com/edgaruribe369/plugcheck) |
+| [**Turn It Up, Then Round**](papers/turn-it-up.pdf) | Merge a gentle training into a 16-bit model, and most of it can vanish in the rounding. One factor per input column, worked out beforehand, brings all of it across. | [fair-merge](https://github.com/edgaruribe369/fair-merge) |
+| [**Rounded Away, Not Gone**](papers/rounded-away.pdf) | And if a merge has already swallowed the training? Then much of it can be computed back, from the damaged file and the public original alone. A law says beforehand how much. | [rounded-away](https://github.com/edgaruribe369/rounded-away) |
+
+## Lab notes
+
+Everything below is a lab note: a working draft with its program, its data and its misses, put online early so that anybody can check it. Nobody outside has reviewed these yet.
+
 **How to read the last column:** a *mark* is a result that we wrote down before a test ran, so that it could be missed. We count the misses, too. *Open* means that the run hasn't happened yet.
 
-## Fine-tunes: merge them in, keep them, take them out
+### Fine-tunes: merge them in, keep them, take them out
 
 | | in one breath | state |
 |---|---|---|
@@ -17,7 +31,7 @@
 | [**birthday-test**](https://github.com/edgaruribe369/birthday-test) | **Was this 8- or 16-bit file once squeezed into 4 bits?** Rounding leaves marks in the numbers, and this reads them from the file alone. | tool, proofs, tests, draft of the paper. An exam on new public files is still missing |
 | **starting-drill** | **Why 4-bit language models stumble over the very first word**, and a cheap training drill that repairs it. | draft of the paper below, programs being prepared |
 
-## Compressed models: what changes, and how to see it
+### Compressed models: what changes, and how to see it
 
 | | in one breath | state |
 |---|---|---|
@@ -25,14 +39,14 @@
 | [**rare-slips**](https://github.com/edgaruribe369/rare-slips) | **How much more often does a compressed model write words that the original almost never writes?** The usual tests look at the average. This one looks at the hundred thousand unlikely words, in both directions. | tool, tests, data of 30 copies, paper, marks (13 of 19 met, 9 more running) |
 | [**damage-or-luck**](https://github.com/edgaruribe369/damage-or-luck) | **Your compressed model answers differently from the original. How much of that is damage, and how much is luck?** Models with many experts don't even agree with themselves. This tells the two apart. | tool, proofs, 42 comparisons of nine models, paper (18 of 40 marks met, 2 missed, 20 open) |
 
-## Running models: the right weights, the same answers
+### Running models: the right weights, the same answers
 
 | | in one breath | state |
 |---|---|---|
 | [**landed**](https://github.com/edgaruribe369/landed) | **Did every new weight land in its place?** When a model is trained further while it serves, its weights travel into another layout. Eight bytes per matrix show whether something went wrong, and nobody has to describe the layout. | tool, tests, an exam inside vLLM (3 of 20 marks missed), paper |
 | [**same-seed**](https://github.com/edgaruribe369/same-seed) | **How often do two servers with the same language model give different answers?** An exact law, and a way to draw words at random that repeats about as well as temperature zero. | tool, proofs, three small models, whole llama.cpp servers, a patch of 18 lines, paper (4 of 15 marks missed in whole or part, 5 open) |
 
-## Memory for agents: what to keep, for how long, and when to look again
+### Memory for agents: what to keep, for how long, and when to look again
 
 | | in one breath | state |
 |---|---|---|
@@ -44,14 +58,14 @@
 | [**notebook-full**](https://github.com/edgaruribe369/notebook-full) | **When will an agent's notebook be full, and how much is still missing?** Counting what was needed only once tells it, if one does it in the right order. | tool, proof, 118 public projects, paper (10 of 12 marks met, one main mark missed) |
 | [**need-again**](https://github.com/edgaruribe369/need-again) | **What should stay in a small memory?** A formula from 1991 about human memory, tested on 7,234 sessions of coding agents. | tool, proof, exam on 118 projects, paper (8 of 13 marks met, two of three main marks missed) |
 
-## Coding agents: their window and their teamwork
+### Coding agents: their window and their teamwork
 
 | | in one breath | state |
 |---|---|---|
 | [**context-fuse**](https://github.com/edgaruribe369/context-fuse) | **When does it pay to clear old tool results out of an agent's context?** Clean up as soon as the junk is as long as the useful text that would be billed again. No prices and no forecast needed. | tool, proofs, a replay of 2,693 sessions with six price lists, paper |
 | [**codebase-width**](https://github.com/edgaruribe369/codebase-width) | **How many coding agents can work on one project before they only step on each other's toes?** One command reads the git history and finds the file that sets the limit. | tool, proofs, replay of merged pull requests of 56 public projects, paper (17 of 20 marks met) |
 
-## Safer software: fixes that arrive, permissions that hold
+### Safer software: fixes that arrive, permissions that hold
 
 | | in one breath | state |
 |---|---|---|
@@ -59,14 +73,14 @@
 | [**fix-wait**](https://github.com/edgaruribe369/fix-wait) | **How long does a finished security fix wait for the next release, and what would an even rhythm save?** Reads any git repository. | tool, proofs, 60 public projects, paper (6 of 10 marks met, corrected once) |
 | [**two-yeses**](https://github.com/edgaruribe369/two-yeses) | **Which commands may a coding agent run without asking?** A shared list of yeses that bad projects can't stretch, and an honest forecast of how often a new project will still be asked. | tool, proofs, 27,340 sessions from 2,844 projects, paper |
 
-## Testing models and agents
+### Testing models and agents
 
 | | in one breath | state |
 |---|---|---|
 | [**read-dont-rerun**](https://github.com/edgaruribe369/read-dont-rerun) | **Did a model get worse after compression, a training or a move to another server?** Let it read the graded answers that you already have. Two numbers come out, and the truth lies between them, before the new version has written a word. | tool, tests, data, paper, proofs, exams (three more are sealed and not run yet) |
 | [**points-that-travel**](https://github.com/edgaruribe369/points-that-travel) | **A new harness brings an agent five points more with one model. How many arrive with yours?** Reads that share from a leaderboard, even if every task was run only once, and says which reruns may count. | tool, tests, data of 14 public boards, paper, two exams (5 of 22 marks missed) |
 
-## Drafts of smaller papers
+### Smaller drafts
 
 Every draft says what failed, and so does this list.
 
